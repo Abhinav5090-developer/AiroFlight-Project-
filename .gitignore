@@ -1,0 +1,15 @@
+#python 
+__pycache__/
+*.pyc
+venv/
+.airovenv/
+
+#Django 
+db.sqlite3 
+.env
+
+# React 
+node_modules/
+dist/
+bulid/
+
