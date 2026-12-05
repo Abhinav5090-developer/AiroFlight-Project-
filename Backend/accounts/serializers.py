@@ -16,6 +16,11 @@ User = get_user_model()
 class RegisterSerializer(serializers.ModelSerializer):
 
     email = serializers.EmailField(required=True)
+    phone = serializers.CharField(
+        write_only=True,
+        max_length=15,
+        trim_whitespace=True
+    )
 
     password = serializers.CharField(
         write_only=True,
@@ -33,6 +38,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             'id',
             'username',
             'email',
+            'phone',
             'first_name',
             'last_name',
             'password',
@@ -50,6 +56,19 @@ class RegisterSerializer(serializers.ModelSerializer):
 
         return value
 
+    def validate_phone(self, value):
+        if not value.isascii() or not value.isdigit():
+            raise serializers.ValidationError(
+                "Phone number must contain only digits."
+            )
+
+        if not 10 <= len(value) <= 15:
+            raise serializers.ValidationError(
+                "Phone number must contain 10 to 15 digits."
+            )
+
+        return value
+
     def validate(self, attrs):
 
         if attrs['password'] != attrs['confirm_password']:
@@ -63,13 +82,16 @@ class RegisterSerializer(serializers.ModelSerializer):
     def create(self, validated_data):
 
         validated_data.pop('confirm_password')
+        phone = validated_data.pop('phone')
 
         user = User.objects.create_user(
             **validated_data,
             is_active=False
         )
         
-        UserProfile.objects.get_or_create(user=user)
+        profile, _ = UserProfile.objects.get_or_create(user=user)
+        profile.phone = phone
+        profile.save(update_fields=['phone'])
 
 
         return user
@@ -228,6 +250,22 @@ class EditProfileSerializer(serializers.ModelSerializer):
             'phone',
             'gender'
         ]
+
+    def validate_phone(self, value):
+        if not value:
+            return value
+
+        if not value.isascii() or not value.isdigit():
+            raise serializers.ValidationError(
+                "Phone number must contain only digits."
+            )
+
+        if not 10 <= len(value) <= 15:
+            raise serializers.ValidationError(
+                "Phone number must contain 10 to 15 digits."
+            )
+
+        return value
 
     @transaction.atomic
     def update(self, instance, validated_data):

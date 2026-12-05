@@ -1,9 +1,10 @@
 from django.urls import path
 
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.views import TokenRefreshView
 
 from .views import BlockUnblockUserView, RegisterView, VerifyOTPView
-from .views import ResendOTPView
+from .views import ResendOTPView, VerifyResetOTPView
 from .views import CustomerLoginView
 from .views import ForgotPasswordView
 from .views import ResetPasswordView
@@ -14,15 +15,21 @@ from .views import ChangePasswordView
 from .views import (ChangeEmailView,VerifyEmailChangeView)
 from .views import (AddressListCreateView,AddressDetailView,SetDefaultAddressView)
 
+
+class ThrottledTokenRefreshView(TokenRefreshView):
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'token_refresh'
+
+
 urlpatterns = [
-    path("token/refresh/", TokenRefreshView.as_view()),
+    path("token/refresh/", ThrottledTokenRefreshView.as_view()),
     path("users/<int:pk>/status/", BlockUnblockUserView.as_view(), name="user-status"),
     path("register/", RegisterView.as_view(), name="customer-register"),
     path("verify-otp/", VerifyOTPView.as_view(), name="verify-otp"),
     path("resend-otp/", ResendOTPView.as_view(), name="resend-otp"),
     path("login/", CustomerLoginView.as_view(), name="customer - login"),
     path("forgot-password/", ForgotPasswordView.as_view(), name="forgot-password"),
-    path('verify-reset-otp/', VerifyOTPView.as_view(),name='verify-reset-otp'),
+    path('verify-reset-otp/', VerifyResetOTPView.as_view(),name='verify-reset-otp'),
     path('reset-password/',ResetPasswordView.as_view(),name='reset-password'),
     path('profile/',UserProfileView.as_view(),name='user-profile'),
     path('profile/edit/',EditProfileView.as_view(),name='edit-profile'),

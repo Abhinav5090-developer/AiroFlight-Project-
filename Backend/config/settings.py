@@ -59,7 +59,9 @@ INSTALLED_APPS = [
 #my apps 
     'Airo_booking',
     'accounts',
-    'dashboard'
+    'dashboard',
+    'flights'
+    
 ]
 
 MIDDLEWARE = [
@@ -192,16 +194,28 @@ cloudinary.config(
 )
 
 REST_FRAMEWORK = {
+
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
+
     'DEFAULT_THROTTLE_RATES': {
-    'verify_otp':'10/minute',
-    'resend_otp': '5/minute',
-    'forgot_password': '5/minute',
-    'verify_reset_otp': '10/minute',
-    'reset_password': '5/minute',
-    'change_password': '5/minute',
+        'customer_login': '5/minute',
+        'admin_login': '5/minute',
+        'register': '5/minute',
+
+        'verify_otp': '10/minute',
+        'resend_otp': '5/minute',
+
+        'forgot_password': '5/minute',
+        'verify_reset_otp': '10/minute',
+        'reset_password': '5/minute',
+
+        'change_password': '5/minute',
+        'change_email': '5/minute',
+        'verify_email_change': '10/minute',
+
+        'token_refresh': '10/minute',
     },
 }
 

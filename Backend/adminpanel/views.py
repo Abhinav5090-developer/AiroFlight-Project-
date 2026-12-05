@@ -2,7 +2,8 @@ from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.generics import ListAPIView
 from django.contrib.auth import get_user_model
 from rest_framework.filters import SearchFilter, OrderingFilter
-from rest_framework.generics import RetrieveAPIView
+from rest_framework.generics import RetrieveDestroyAPIView
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.shortcuts import get_object_or_404
@@ -16,6 +17,8 @@ User = get_user_model()
 
 class AdminLoginView(TokenObtainPairView):
     serializer_class = AdminLoginSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'admin_login'
 
 
 class AdminUserListView(ListAPIView):
@@ -28,7 +31,18 @@ class AdminUserListView(ListAPIView):
     ordering_fields = ['id', 'username', 'date_joined']
     ordering = ['-id']
 
-class AdminUserDetailView(RetrieveAPIView):
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        status_filter = self.request.query_params.get('status')
+
+        if status_filter == 'active':
+            return queryset.filter(is_active=True)
+        if status_filter == 'inactive':
+            return queryset.filter(is_active=False)
+
+        return queryset
+
+class AdminUserDetailView(RetrieveDestroyAPIView):
 
     queryset = User.objects.filter(is_superuser=False, is_staff=False)
     serializer_class = UserSerializer

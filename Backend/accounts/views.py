@@ -6,8 +6,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework.parsers import MultiPartParser, FormParser
-
-
+from rest_framework_simplejwt.tokens import RefreshToken
 
 
 from django.contrib.auth import get_user_model
@@ -100,7 +99,8 @@ class RegisterView(generics.CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]
     authentication_classes = []
-    
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'register'
     
     def perform_create(self,serializer):
         user = serializer.save()
@@ -131,7 +131,6 @@ class VerifyOTPView(APIView):
             email__iexact=email,
             is_staff=False,
             is_superuser=False,
-            is_active=False,
             profile__email_verified=False
         ).first()
 
@@ -169,9 +168,13 @@ class VerifyOTPView(APIView):
         profile = user.profile
         profile.email_verified = True
         profile.save(update_fields=['email_verified'])
+        
+        refresh = RefreshToken.for_user(user)
 
         return Response({
-            "message": "Email verified successfully."
+            "message": "Email verified successfully.",
+            "access": str(refresh.access_token),
+            "refresh": str(refresh),
         }, status=200)
     
 class ResendOTPView(APIView):
@@ -211,6 +214,8 @@ class ResendOTPView(APIView):
     
 class CustomerLoginView(TokenObtainPairView):
     serializer_class = CustomerLoginSerializer
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'customer_login'
     
 class ForgotPasswordView(APIView):
 
@@ -441,14 +446,6 @@ class ProfileImageView(generics.UpdateAPIView):
             user__is_staff=False,
             user__is_superuser=False
         )
-    def patch(self, request, *args, **kwargs):
-
-        print("CONTENT TYPE:", request.content_type)
-        print("DATA:", request.data)
-        print("FILES:", request.FILES)
-
-        return super().patch(request, *args, **kwargs)
-
 class ChangePasswordView(APIView):
 
     permission_classes = [IsAuthenticated]
@@ -499,7 +496,7 @@ class ChangeEmailView(APIView):
 
     permission_classes = [IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
-    throttle_scope = 'resend_otp'
+    throttle_scope = 'change_email'
 
     @transaction.atomic
     def post(self, request):
@@ -543,7 +540,7 @@ class VerifyEmailChangeView(APIView):
 
     permission_classes = [IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
-    throttle_scope = 'verify_otp'
+    throttle_scope = "verify_email_change"
 
     @transaction.atomic
     def post(self, request):
