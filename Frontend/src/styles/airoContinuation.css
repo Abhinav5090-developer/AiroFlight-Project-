@@ -1,0 +1,57 @@
+.airo-panel {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 24px;
+  box-sizing: border-box;
+  color: inherit;
+}
+.airo-panel form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.airo-panel label {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+}
+.airo-panel input:not([type="checkbox"]),
+.airo-panel select {
+  padding: 10px;
+  border: 1px solid #9ba8b8;
+  border-radius: 6px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.airo-panel button {
+  background: #174b9c;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 5px;
+  cursor: pointer;
+}
+.airo-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.airo-card {
+  border: 1px solid #c3cad5;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.airo-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.airo-panel a {
+  margin: 8px;
+  display: inline-block;
+}
+.airo-panel [role="status"] {
+  overflow-wrap: anywhere;
+}

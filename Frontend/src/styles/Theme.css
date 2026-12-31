@@ -1,0 +1,68 @@
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 7px 11px;
+    color: #45536a;
+    background: #f4f6fa;
+    border: 1px solid #e3e8f0;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.theme-toggle:hover {
+    color: #2058c4;
+    background: #edf3ff;
+    border-color: #d5e2fa;
+}
+
+.theme-toggle svg { flex: 0 0 auto; }
+
+.theme-toggle-dark-surface {
+    color: #edf3ff;
+    background: #ffffff12;
+    border-color: #ffffff26;
+}
+
+.theme-toggle-dark-surface:hover {
+    color: white;
+    background: #ffffff22;
+    border-color: #ffffff40;
+}
+
+.admin-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.admin-login-topline {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+:root[data-theme="dark"] .theme-toggle:not(.theme-toggle-dark-surface) {
+    color: #d3deef;
+    background: #1d2a3f;
+    border-color: #34435b;
+}
+
+:root[data-theme="dark"] .theme-toggle:not(.theme-toggle-dark-surface):hover {
+    color: #a9c7ff;
+    background: #253652;
+}
+
+@media (max-width: 600px) {
+    .af-nav-actions .theme-toggle span { display: none; }
+    .af-nav-actions .theme-toggle { width: 36px; padding: 7px; }
+    .admin-topbar-actions { gap: 10px; }
+}

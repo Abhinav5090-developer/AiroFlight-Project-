@@ -1,0 +1,208 @@
+#root {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 32px;
+    font-weight: bold;
+    color: #175cd3;
+}
+
+.nav-links,
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a:hover {
+    color: #175cd3;
+}
+
+/* Primary Button */
+
+.primary-btn {
+    display: inline-block;
+    background: #175cd3;
+    color: white !important;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: #1247a8;
+}
+
+.nav-actions button {
+    padding: 10px 18px;
+    border: 1px solid #175cd3;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Customer Quick Navigation */
+
+.af-quick-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px;
+    margin: 20px auto;
+}
+
+.af-quick-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #ffffff;
+    color: #175cd3;
+    border: 1px solid #175cd3;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.af-quick-links a:hover {
+    background: #175cd3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(23, 92, 211, 0.15);
+}
+
+.af-quick-links a:focus-visible {
+    outline: 3px solid #93b9ff;
+    outline-offset: 3px;
+}
+
+/* Footer */
+
+.footer {
+    background: #102344;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+.footer p {
+    margin-top: 12px;
+    color: #b8c9e2;
+}
+
+/* Error Page */
+
+.placeholder-page {
+    padding: 80px 7%;
+    min-height: 60vh;
+}
+
+/* Tablet Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-actions {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .af-quick-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .af-quick-links a {
+        text-align: center;
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .footer {
+        padding: 25px 15px;
+    }
+
+    .af-quick-links {
+        gap: 10px;
+    }
+}
+.admin-wallet-refund {
+    padding: 24px;
+}
+
+.admin-wallet-refund h2 {
+    margin-bottom: 20px;
+}
+
+.wallet-refund-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.wallet-refund-field label {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.wallet-refund-field input {
+    width: 100%;
+    height: 44px;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.wallet-refund-field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb20;
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AiroFlight Razorpay Test</title>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f4f7fb;
+        }
+
+        textarea {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 140px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 16px 0;
+            color: white;
+            background: #2456bd;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>AiroFlight Test Checkout</h1>
+
+    <p>Demo payments only. No real money.</p>
+
+    <label for="orderData">Paste Razorpay order response</label>
+
+    <textarea id="orderData"></textarea>
+
+    <button id="payButton">Open Test Checkout</button>
+
+    <p id="message"></p>
+
+    <label for="result">Payment verification JSON</label>
+
+    <textarea id="result" readonly></textarea>
+
+    <script>
+
+        const button = document.getElementById("payButton");
+        const message = document.getElementById("message");
+        const result = document.getElementById("result");
+
+        button.onclick = function () {
+
+            try {
+
+                const order = JSON.parse(
+                    document.getElementById("orderData").value
+                );
+
+                if (
+                    order.test_mode !== true ||
+                    typeof order.key_id !== "string" ||
+                    !order.key_id.startsWith("rzp_test_") ||
+                    !/^order_[A-Za-z0-9]{1,58}$/.test(order.order_id || "") ||
+                    !Number.isInteger(order.amount) ||
+                    order.amount < 100 ||
+                    order.currency !== "INR" ||
+                    !Number.isInteger(order.booking_id)
+                ) {
+
+                    throw new Error(
+                        "A valid test order is required."
+                    );
+                }
+
+                if (typeof window.Razorpay !== "function") {
+
+                    throw new Error(
+                        "Razorpay Checkout could not load."
+                    );
+                }
+
+                let completed = false;
+
+                button.disabled = true;
+
+                result.value = "";
+
+                const checkout = new window.Razorpay({
+
+                    key: order.key_id,
+
+                    order_id: order.order_id,
+
+                    amount: order.amount,
+
+                    currency: "INR",
+
+                    name: "AiroFlight",
+
+                    description: "Demo flight booking",
+
+                    theme: {
+                        color: "#2456bd"
+                    },
+
+                    handler: function (response) {
+
+                        completed = true;
+
+                        result.value = JSON.stringify({
+
+                            razorpay_order_id:
+                                response.razorpay_order_id,
+
+                            razorpay_payment_id:
+                                response.razorpay_payment_id,
+
+                            razorpay_signature:
+                                response.razorpay_signature
+
+                        }, null, 2);
+
+                        message.textContent =
+                            "Verify booking " +
+                            order.booking_id +
+                            " in Postman now.";
+                    },
+
+                    modal: {
+
+                        ondismiss: function () {
+
+                            if (!completed) {
+
+                                button.disabled = false;
+
+                                message.textContent =
+                                    "Checkout closed. Check payment status before retrying.";
+                            }
+                        }
+                    }
+                });
+
+                checkout.on("payment.failed", function () {
+
+                    message.textContent = "Test payment failed.";
+
+                });
+
+                checkout.open();
+
+            } catch (error) {
+
+                button.disabled = false;
+
+                message.textContent = error.message;
+            }
+        };
+
+    </script>
+
+</body>
+</html>
