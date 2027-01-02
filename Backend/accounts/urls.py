@@ -11,10 +11,13 @@ from .views import ResetPasswordView
 from .views import UserProfileView
 from .views import EditProfileView
 from .views import ProfileImageView
-from .views import ChangePasswordView
 from .views import (ChangeEmailView,VerifyEmailChangeView)
 from .views import (AddressListCreateView,AddressDetailView,SetDefaultAddressView)
 
+from .views import (
+    ChangePasswordView,
+    VerifyPasswordChangeView,
+)
 
 class ThrottledTokenRefreshView(TokenRefreshView):
     throttle_classes = [ScopedRateThrottle]
@@ -40,6 +43,8 @@ urlpatterns = [
     path('profile/addresses/',AddressListCreateView.as_view(),name='address-list-create'),
     path('profile/addresses/<int:pk>/',AddressDetailView.as_view(),name='address-detail'),
     path('profile/addresses/<int:pk>/set-default/',SetDefaultAddressView.as_view(),name='set-default-address'),
+    path("profile/change-password/",ChangePasswordView.as_view(),name='change-passwor'),
+    path("profile/verify-password-change/",VerifyPasswordChangeView.as_view(),name='verify-password-change'),
     
     
 ]

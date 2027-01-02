@@ -341,6 +341,14 @@ class ChangePasswordSerializer(ValidationSerializer):
             )
 
         return attrs
+    
+class VerifyPasswordChangeSerializer(ChangePasswordSerializer):
+
+    otp = serializers.RegexField(
+        regex=r"^[0-9]{6}\Z",
+        write_only=True,
+        trim_whitespace=False
+    )
 
 class ChangeEmailSerializer(ValidationSerializer):
 

@@ -2,6 +2,9 @@ from django.db import models
 from django.conf import settings
 from django.utils import timezone
 
+from rest_framework_simplejwt.token_blacklist.models import (
+    OutstandingToken as JWTOutstandingToken,
+)
 
 class UserProfile(models.Model):
 
@@ -155,3 +158,38 @@ class EmailChangeOTP(models.Model):
 
     def __str__(self):
         return str(self.new_email)
+    
+class PasswordChangeOTP(models.Model):
+
+    objects = models.Manager()
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="password_change_otp"
+    )
+
+    email = models.EmailField()
+
+    otp_hash = models.CharField(max_length=255)
+
+    password_fingerprint = models.CharField(max_length=64)
+
+    expires_at = models.DateTimeField()
+
+    requested_at = models.DateTimeField(
+        default=timezone.now
+    )
+
+    attempts = models.PositiveSmallIntegerField(
+        default=0
+    )
+
+    used_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    def __str__(self):
+        return f"Password change OTP {self.pk}"
+    

@@ -9,6 +9,11 @@ urlpatterns = [
     path('api/admin/', include('dashboard.urls')),
     path('api/accounts/', include('accounts.urls')),
     path('api/auth/', include('accounts.urls')),
+    path('api/travel/', include('flights.urls')),
+    path('api/travel/', include('bookings.urls')),
+    path('api/admin/', include('bookings.admin_urls')),
+    path("api/travel/", include("wallet.urls")),
+    path("api/admin/", include("wallet.admin_urls")),
 ]
 
 if settings.DEBUG:

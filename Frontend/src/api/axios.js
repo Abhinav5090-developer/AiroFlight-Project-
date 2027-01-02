@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const configuredBaseURL = import.meta.env.VITE_API_URL?.trim();
-const baseURL = (configuredBaseURL || "http://127.0.0.1:8000/api")
+const baseURL = (configuredBaseURL || "https://api.abhinavmetrix.site/api")
     .replace(/\/+$/, "");
 
 const publicApi = axios.create({
